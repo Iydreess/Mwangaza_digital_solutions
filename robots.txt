@@ -9,4 +9,4 @@ Disallow: /private/
 Crawl-delay: 10
 
 # Sitemap location
-Sitemap: https://mwangadigital.com/sitemap.xml
+Sitemap: https://iddrisrashid.tech/Mwanga_digital_solution/sitemap.xml

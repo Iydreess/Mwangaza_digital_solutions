@@ -10,21 +10,25 @@
 <meta name="author" content="Mwangaza Digital Solutions"/>
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
 <meta name="theme-color" content="#FFD000"/>
-<link rel="canonical" href="https://mwangadigital.com/blog.html"/>
+<link rel="canonical" href="https://iddrisrashid.tech/Mwanga_digital_solution/blog.html"/>
 <meta property="og:type" content="blog"/>
 <meta property="og:site_name" content="Mwangaza Digital Solutions"/>
-<meta property="og:url" content="https://mwangadigital.com/blog.html"/>
+<meta property="og:url" content="https://iddrisrashid.tech/Mwanga_digital_solution/blog.html"/>
 <meta property="og:title" content="Blog | Digital Insights & Tips — Mwangaza Digital Solutions Kenya"/>
 <meta property="og:description" content="Web design tips, mobile app guides, SEO strategies & digital insights from Nairobi's trusted digital agency — Mwangaza Digital Solutions."/>
-<meta property="og:image" content="https://mwangadigital.com/assets/images/mwanga-logo.jpeg"/>
+<meta property="og:image" content="https://iddrisrashid.tech/Mwanga_digital_solution/assets/images/share/site.jpg"/>
+<meta property="og:image:secure_url" content="https://iddrisrashid.tech/Mwanga_digital_solution/assets/images/share/site.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content="Mwangaza Digital Solutions Blog — Digital Insights Kenya"/>
 <meta property="og:locale" content="en_KE"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Blog | Mwangaza Digital Solutions — Digital Tips & Insights Kenya"/>
 <meta name="twitter:description" content="Web design tips, SEO guides, app development insights & digital strategy from Nairobi's trusted digital agency."/>
-<meta name="twitter:image" content="https://mwangadigital.com/assets/images/mwanga-logo.jpeg"/>
+<meta name="twitter:image" content="https://iddrisrashid.tech/Mwanga_digital_solution/assets/images/share/site.jpg"/>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Blog","@id":"https://mwangadigital.com/blog.html","url":"https://mwangadigital.com/blog.html","name":"Mwangaza Digital Solutions Blog","description":"Digital insights, web design tips, SEO guides and technology trends from the Mwangaza Digital team in Nairobi, Kenya.","inLanguage":"en-KE","publisher":{"@id":"https://mwangadigital.com/#organization"},"isPartOf":{"@id":"https://mwangadigital.com/#website"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mwangadigital.com"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://mwangadigital.com/blog.html"}]}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Blog","@id":"https://iddrisrashid.tech/Mwanga_digital_solution/blog.html","url":"https://iddrisrashid.tech/Mwanga_digital_solution/blog.html","name":"Mwangaza Digital Solutions Blog","description":"Digital insights, web design tips, SEO guides and technology trends from the Mwangaza Digital team in Nairobi, Kenya.","inLanguage":"en-KE","publisher":{"@id":"https://iddrisrashid.tech/Mwanga_digital_solution/#organization"},"isPartOf":{"@id":"https://iddrisrashid.tech/Mwanga_digital_solution/#website"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://iddrisrashid.tech/Mwanga_digital_solution"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://iddrisrashid.tech/Mwanga_digital_solution/blog.html"}]}}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -356,6 +360,34 @@
   .bc-body{padding:18px}
   .topic-card{padding:16px 10px}
 }
+/* ===== CARD IMAGES ===== */
+.bc-visual.has-img{height:auto;aspect-ratio:16/10;background:#0d0d0d;isolation:isolate}
+.bc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:saturate(0.92) brightness(0.94);transform:scale(1.001);transition:transform 0.9s cubic-bezier(.2,.7,.2,1),filter 0.5s}
+.blog-card:hover .bc-img{transform:scale(1.07);filter:saturate(1.05) brightness(1)}
+.bc-visual.has-img::after{z-index:1;background:linear-gradient(to bottom,rgba(0,0,0,0.38) 0%,transparent 30%,transparent 58%,rgba(0,0,0,0.62) 100%)}
+.bc-visual.has-img::before{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;z-index:2;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.6s cubic-bezier(.2,.7,.2,1)}
+.blog-card:hover .bc-visual.has-img::before{transform:scaleX(1)}
+.bc-visual.has-img .bc-cat-pill{z-index:2;background:rgba(10,10,10,0.55);border-color:rgba(255,255,255,0.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#FFD000}
+.bc-visual.has-img .bc-read-time{z-index:2;bottom:12px;right:12px;padding:4px 10px;border-radius:100px;background:rgba(10,10,10,0.55);border:1px solid rgba(255,255,255,0.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:rgba(255,255,255,0.85);font-weight:500}
+@media (prefers-reduced-motion:reduce){.bc-img,.bc-visual.has-img::before{transition:none}}
+
+/* ===== FEATURED IMAGE ===== */
+.bf-visual.has-img{background:#0d0d0d;isolation:isolate}
+.bf-visual.has-img::before{z-index:1;background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 40%),linear-gradient(to right,transparent 70%,rgba(0,0,0,0.25))}
+.bf-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 50%;z-index:0;filter:saturate(0.95);transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .5s}
+.blog-featured:hover .bf-img{transform:scale(1.05);filter:saturate(1.05)}
+.bf-visual.has-img .bf-visual-text{color:rgba(255,255,255,0.88);border-color:rgba(255,255,255,0.14);background:rgba(10,10,10,0.55)}
+@media(max-width:900px){.bf-visual.has-img{min-height:0;aspect-ratio:16/10}}
+@media (prefers-reduced-motion:reduce){.bf-img{transition:none}}
+
+/* ===== CARD LINKS (whole card opens the article) ===== */
+.blog-card,.blog-featured{position:relative}
+.bc-link{position:absolute;inset:0;z-index:3;border-radius:inherit}
+.bc-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.bf-read-link::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit}
+.blog-featured{cursor:pointer}
+.blog-featured:hover .bf-read-link{gap:14px}
+.topic-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -485,9 +517,8 @@
 
     <!-- Featured Post -->
     <div class="blog-featured fade-up" data-cat="web">
-      <div class="bf-visual">
-        <div class="bc-bg bcv-web" style="position:absolute;inset:0"></div>
-        <div class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 7h20M7 11.5l2.5 2.5-2.5 2.5M13 16h4"/></svg></div>
+      <div class="bf-visual has-img">
+        <img class="bf-img" src="assets/images/blog/professional-website.jpg" alt="Professional business website design with a man working on a laptop" width="1400" height="934" decoding="async" fetchpriority="high"/>
         <div class="bf-visual-text">Featured Article</div>
       </div>
       <div class="bf-content">
@@ -506,7 +537,7 @@
             <div class="bf-author-role">Digital Strategy · May 2025</div>
           </div>
         </div>
-        <a href="#" class="bf-read-link">Read Full Article →</a>
+        <a href="blog/why-kenyan-businesses-need-a-professional-website.html" class="bf-read-link">Read Full Article →</a>
       </div>
     </div>
 
@@ -514,10 +545,10 @@
     <div class="blog-grid" id="blog-grid">
 
       <div class="blog-card fade-up" data-cat="seo">
-        <div class="bc-visual bcv-seo">
-          <div class="bc-bg bcv-seo"></div>
+        <a href="blog/seo-mistakes-kenyan-businesses-make.html" class="bc-link" aria-label="Read: 10 SEO Mistakes Kenyan Businesses Make (And How to Fix Them)"></a>
+        <div class="bc-visual bcv-seo has-img">
+          <img class="bc-img" src="assets/images/blog/seo.jpg" alt="SEO mistakes to avoid illustration" width="600" height="350" loading="lazy" decoding="async" style="object-position:50% 60%"/>
           <div class="bc-cat-pill">SEO</div>
-          <div class="bc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
           <div class="bc-read-time">6 min read</div>
         </div>
         <div class="bc-body">
@@ -539,10 +570,10 @@
       </div>
 
       <div class="blog-card fade-up" data-cat="app">
-        <div class="bc-visual bcv-app">
-          <div class="bc-bg bcv-app"></div>
+        <a href="blog/native-vs-cross-platform-apps.html" class="bc-link" aria-label="Read: Native vs Cross-Platform: Which App Should Your Business Build?"></a>
+        <div class="bc-visual bcv-app has-img">
+          <img class="bc-img" src="assets/images/blog/mobile.jpg" alt="Native versus cross-platform mobile app comparison" width="235" height="123" loading="lazy" decoding="async" style="object-position:50% 50%"/>
           <div class="bc-cat-pill">Mobile</div>
-          <div class="bc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M7 6h10M7 18h10M11 20h2"/></svg></div>
           <div class="bc-read-time">5 min read</div>
         </div>
         <div class="bc-body">
@@ -564,10 +595,10 @@
       </div>
 
       <div class="blog-card fade-up" data-cat="biz">
-        <div class="bc-visual bcv-biz">
-          <div class="bc-bg bcv-biz"></div>
+        <a href="blog/how-to-choose-a-digital-agency-in-kenya.html" class="bc-link" aria-label="Read: How to Choose the Right Digital Agency in Kenya: A Practical Guide"></a>
+        <div class="bc-visual bcv-biz has-img">
+          <img class="bc-img" src="assets/images/blog/business.jpg" alt="Digital agency team collaborating around laptops and dashboards" width="735" height="420" loading="lazy" decoding="async" style="object-position:50% 45%"/>
           <div class="bc-cat-pill">Business</div>
-          <div class="bc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
           <div class="bc-read-time">7 min read</div>
         </div>
         <div class="bc-body">
@@ -589,10 +620,10 @@
       </div>
 
       <div class="blog-card fade-up" data-cat="brand">
-        <div class="bc-visual bcv-brand">
-          <div class="bc-bg bcv-brand"></div>
+        <a href="blog/brand-identity-vs-logo-design.html" class="bc-link" aria-label="Read: Brand Identity vs Logo Design: Understanding the Difference"></a>
+        <div class="bc-visual bcv-brand has-img">
+          <img class="bc-img" src="assets/images/blog/branding.jpg" alt="Brand identity mock-ups on caps, cups, bags and business cards" width="736" height="736" loading="lazy" decoding="async" style="object-position:50% 50%"/>
           <div class="bc-cat-pill">Branding</div>
-          <div class="bc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></div>
           <div class="bc-read-time">4 min read</div>
         </div>
         <div class="bc-body">
@@ -614,10 +645,10 @@
       </div>
 
       <div class="blog-card fade-up" data-cat="tips">
-        <div class="bc-visual bcv-tips">
-          <div class="bc-bg bcv-tips"></div>
+        <a href="blog/website-mistakes-costing-you-customers.html" class="bc-link" aria-label="Read: 5 Website Mistakes That Are Costing You Customers Right Now"></a>
+        <div class="bc-visual bcv-tips has-img">
+          <img class="bc-img" src="assets/images/blog/tips.jpg" alt="Hands typing on a laptop surrounded by website error warnings" width="735" height="490" loading="lazy" decoding="async" style="object-position:50% 45%"/>
           <div class="bc-cat-pill">Tips</div>
-          <div class="bc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg></div>
           <div class="bc-read-time">5 min read</div>
         </div>
         <div class="bc-body">
@@ -639,10 +670,10 @@
       </div>
 
       <div class="blog-card fade-up" data-cat="web">
-        <div class="bc-visual bcv-web">
-          <div class="bc-bg bcv-web"></div>
+        <a href="blog/ui-ux-design-trends-2025.html" class="bc-link" aria-label="Read: UI/UX Design Trends That Will Define Kenyan Websites in 2025"></a>
+        <div class="bc-visual bcv-web has-img">
+          <img class="bc-img" src="assets/images/blog/ui-ux.jpg" alt="Modern dashboard user interface design" width="736" height="552" loading="lazy" decoding="async" style="object-position:50% 30%"/>
           <div class="bc-cat-pill">Web Design</div>
-          <div class="bc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4M19 17v4M3 5h4M17 19h4"/></svg></div>
           <div class="bc-read-time">6 min read</div>
         </div>
         <div class="bc-body">
@@ -664,10 +695,10 @@
       </div>
 
       <div class="blog-card fade-up" data-cat="biz">
-        <div class="bc-visual bcv-biz">
-          <div class="bc-bg bcv-biz"></div>
+        <a href="blog/ngo-mobile-app-case-study.html" class="bc-link" aria-label="Read: How We Built a Mobile App That Reached 5,000 NGO Beneficiaries"></a>
+        <div class="bc-visual bcv-biz has-img">
+          <img class="bc-img" src="assets/images/blog/mobile-app.jpg" alt="Smartphone with app icons and connected interface elements" width="736" height="491" loading="lazy" decoding="async" style="object-position:50% 50%"/>
           <div class="bc-cat-pill">Business</div>
-          <div class="bc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
           <div class="bc-read-time">8 min read</div>
         </div>
         <div class="bc-body">
@@ -689,10 +720,10 @@
       </div>
 
       <div class="blog-card fade-up" data-cat="seo">
-        <div class="bc-visual bcv-seo">
-          <div class="bc-bg bcv-seo"></div>
+        <a href="blog/google-business-profile-local-leads.html" class="bc-link" aria-label="Read: Google My Business: The Free Tool That Could Double Your Local Leads"></a>
+        <div class="bc-visual bcv-seo has-img">
+          <img class="bc-img" src="assets/images/blog/google-mybusiness.jpg" alt="Laptop showing local search and SEO performance" width="236" height="157" loading="lazy" decoding="async" style="object-position:50% 50%"/>
           <div class="bc-cat-pill">SEO</div>
-          <div class="bc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
           <div class="bc-read-time">5 min read</div>
         </div>
         <div class="bc-body">
@@ -714,10 +745,10 @@
       </div>
 
       <div class="blog-card fade-up" data-cat="tips">
-        <div class="bc-visual bcv-tips">
-          <div class="bc-bg bcv-tips"></div>
+        <a href="blog/website-security-checklist.html" class="bc-link" aria-label="Read: Website Security Checklist for Kenyan Businesses in 2025"></a>
+        <div class="bc-visual bcv-tips has-img">
+          <img class="bc-img" src="assets/images/blog/website-security.jpg" alt="Laptop with security shields and the words Keep Your Website Secure" width="736" height="736" loading="lazy" decoding="async" style="object-position:50% 50%"/>
           <div class="bc-cat-pill">Tips</div>
-          <div class="bc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
           <div class="bc-read-time">4 min read</div>
         </div>
         <div class="bc-body">
@@ -751,32 +782,32 @@
       <h2 class="section-h2">Explore Our <span style="color:var(--gold-text)">Categories</span></h2>
     </div>
     <div class="topics-grid">
-      <div class="topic-card fade-up" onclick="filterBlog('web', document.querySelector('[onclick*=\'web\']'))">
+      <div class="topic-card fade-up" role="button" tabindex="0" onclick="showTopic('web')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTopic('web')}">
         <div class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 7h20M7 11.5l2.5 2.5-2.5 2.5M13 16h4"/></svg></div>
         <div class="topic-name">Web Design</div>
         <div class="topic-count">8 articles</div>
       </div>
-      <div class="topic-card fade-up" onclick="filterBlog('app', document.querySelector('[onclick*=\'app\']'))">
+      <div class="topic-card fade-up" role="button" tabindex="0" onclick="showTopic('app')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTopic('app')}">
         <div class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M7 6h10M7 18h10M11 20h2"/></svg></div>
         <div class="topic-name">Mobile Apps</div>
         <div class="topic-count">5 articles</div>
       </div>
-      <div class="topic-card fade-up" onclick="filterBlog('seo', document.querySelector('[onclick*=\'seo\']'))">
+      <div class="topic-card fade-up" role="button" tabindex="0" onclick="showTopic('seo')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTopic('seo')}">
         <div class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
         <div class="topic-name">SEO</div>
         <div class="topic-count">7 articles</div>
       </div>
-      <div class="topic-card fade-up" onclick="filterBlog('brand', document.querySelector('[onclick*=\'brand\']'))">
+      <div class="topic-card fade-up" role="button" tabindex="0" onclick="showTopic('brand')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTopic('brand')}">
         <div class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></div>
         <div class="topic-name">Branding</div>
         <div class="topic-count">4 articles</div>
       </div>
-      <div class="topic-card fade-up" onclick="filterBlog('biz', document.querySelector('[onclick*=\'biz\']'))">
+      <div class="topic-card fade-up" role="button" tabindex="0" onclick="showTopic('biz')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTopic('biz')}">
         <div class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
         <div class="topic-name">Business</div>
         <div class="topic-count">6 articles</div>
       </div>
-      <div class="topic-card fade-up" onclick="filterBlog('tips', document.querySelector('[onclick*=\'tips\']'))">
+      <div class="topic-card fade-up" role="button" tabindex="0" onclick="showTopic('tips')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTopic('tips')}">
         <div class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg></div>
         <div class="topic-name">Tips & Guides</div>
         <div class="topic-count">9 articles</div>
@@ -873,6 +904,11 @@ function filterBlog(cat, btn){
       card.style.display = 'none';
     }
   });
+}
+
+function showTopic(cat){
+  filterBlog(cat, document.querySelector('.blog-tab[onclick*="' + cat + '"]'));
+  document.getElementById('blog-main').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
 async function handleNewsletter(e){

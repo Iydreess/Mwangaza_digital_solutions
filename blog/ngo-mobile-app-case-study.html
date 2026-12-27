@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<script>/* apply saved theme before first paint */(function(){try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})();</script>
+<title>How We Built a Mobile App That Reached 5,000 NGO Beneficiaries | Mwangaza Digital Solutions Blog</title>
+<meta name="description" content="A behind-the-scenes look at one of our proudest projects — building an offline-capable beneficiary management app for a Nairobi NGO, and the lessons we learned along the way."/>
+<meta name="author" content="Mwangaza Digital Solutions"/>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
+<meta name="theme-color" content="#FFD000"/>
+<link rel="canonical" href="https://iddrisrashid.tech/Mwanga_digital_solution/blog/ngo-mobile-app-case-study.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Mwangaza Digital Solutions"/>
+<meta property="og:url" content="https://iddrisrashid.tech/Mwanga_digital_solution/blog/ngo-mobile-app-case-study.html"/>
+<meta property="og:title" content="How We Built a Mobile App That Reached 5,000 NGO Beneficiaries"/>
+<meta property="og:description" content="A behind-the-scenes look at one of our proudest projects — building an offline-capable beneficiary management app for a Nairobi NGO, and the lessons we learned along the way."/>
+<meta property="og:image" content="https://iddrisrashid.tech/Mwanga_digital_solution/assets/images/share/ngo-mobile-app-case-study.jpg"/>
+<meta property="og:image:secure_url" content="https://iddrisrashid.tech/Mwanga_digital_solution/assets/images/share/ngo-mobile-app-case-study.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="How We Built a Mobile App That Reached 5,000 NGO Beneficiaries"/>
+<meta property="og:locale" content="en_KE"/>
+<meta property="article:published_time" content="2025-01-30"/>
+<meta property="article:section" content="Business"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="How We Built a Mobile App That Reached 5,000 NGO Beneficiaries"/>
+<meta name="twitter:description" content="A behind-the-scenes look at one of our proudest projects — building an offline-capable beneficiary management app for a Nairobi NGO, and the lessons we learned along the way."/>
+<meta name="twitter:image" content="https://iddrisrashid.tech/Mwanga_digital_solution/assets/images/share/ngo-mobile-app-case-study.jpg"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://iddrisrashid.tech/Mwanga_digital_solution/blog/ngo-mobile-app-case-study.html#article","mainEntityOfPage":"https://iddrisrashid.tech/Mwanga_digital_solution/blog/ngo-mobile-app-case-study.html","headline":"How We Built a Mobile App That Reached 5,000 NGO Beneficiaries","description":"A behind-the-scenes look at one of our proudest projects — building an offline-capable beneficiary management app for a Nairobi NGO, and the lessons we learned along the way.","datePublished":"2025-01-30","dateModified":"2025-01-30","wordCount":512,"articleSection":"Business","inLanguage":"en-KE","image":"https://iddrisrashid.tech/Mwanga_digital_solution/assets/images/share/ngo-mobile-app-case-study.jpg","author":{"@type":"Organization","name":"Mwangaza Digital Solutions","url":"https://iddrisrashid.tech/Mwanga_digital_solution"},"publisher":{"@type":"Organization","name":"Mwangaza Digital Solutions","logo":{"@type":"ImageObject","url":"https://iddrisrashid.tech/Mwanga_digital_solution/assets/images/mwanga-logo.jpeg"}},"isPartOf":{"@id":"https://iddrisrashid.tech/Mwanga_digital_solution/blog.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://iddrisrashid.tech/Mwanga_digital_solution"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://iddrisrashid.tech/Mwanga_digital_solution/blog.html"},{"@type":"ListItem","position":3,"name":"How We Built a Mobile App That Reached 5,000 NGO Beneficiaries","item":"https://iddrisrashid.tech/Mwanga_digital_solution/blog/ngo-mobile-app-case-study.html"}]}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/png" href="../assets/images/favicon.png"/>
+<link rel="shortcut icon" type="image/png" href="../assets/images/favicon.png"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<link rel="stylesheet" href="../assets/css/global.css"/>
+<link rel="stylesheet" href="../assets/css/article.css"/>
+</head>
+<body class="article-page">
+
+<div class="art-progress" aria-hidden="true"><span id="art-progress-bar"></span></div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo">
+    <img src="../assets/images/mwanga-logo.jpeg" alt="Mwangaza Digital Solutions Logo"/>
+    <div class="nav-logo-text">Mwangaza Digital<span>Solutions</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li class="has-dropdown">
+      <a href="../services.html">Services <span class="drop-arrow"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span></a>
+      <div class="nav-dropdown">
+        <div class="nd-split">
+          <div class="nd-left">
+            <a href="../services.html#web-design" class="nd-item"><span class="nd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 7h20M7 11.5l2.5 2.5-2.5 2.5M13 16h4"/></svg></span><span><span class="nd-title">Website Design & Development</span><span class="nd-sub">Corporate, e-commerce & custom sites</span></span></a>
+            <a href="../services.html#mobile-apps" class="nd-item"><span class="nd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M7 6h10M7 18h10M11 20h2"/></svg></span><span><span class="nd-title">Mobile App Development</span><span class="nd-sub">Android, iOS & cross-platform apps</span></span></a>
+            <a href="../services.html#systems" class="nd-item"><span class="nd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 7V5M12 7V5M15 7V5M9 19v-2M12 19v-2M15 19v-2M5 9H7M5 12H7M5 15H7M17 9h2M17 12h2M17 15h2"/></svg></span><span><span class="nd-title">System Design & Development</span><span class="nd-sub">CRM, school, inventory & custom systems</span></span></a>
+            <a href="../services.html#seo" class="nd-item"><span class="nd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m21 21-4.35-4.35M7 13l2-2 2 2 2-3"/></svg></span><span><span class="nd-title">SEO Optimization</span><span class="nd-sub">Rankings, visibility & local SEO</span></span></a>
+            <a href="../services.html#redesign" class="nd-item"><span class="nd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span><span><span class="nd-title">Website Redesign</span><span class="nd-sub">Modern UI/UX & performance upgrades</span></span></a>
+            <a href="../services.html#maintenance" class="nd-item"><span class="nd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6c0 5.25 3.8 10.74 9 12 5.2-1.26 9-6.75 9-12V6Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><span class="nd-title">Maintenance & Support</span><span class="nd-sub">Security, updates & ongoing care</span></span></a>
+            <a href="../services.html#graphics" class="nd-item"><span class="nd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></span><span><span class="nd-title">Graphics Design</span><span class="nd-sub">Branding, logos & visual identity</span></span></a>
+          </div>
+          <div class="nd-right">
+            <div class="nd-r-eyebrow">Our Expertise</div>
+            <div class="nd-r-heading">Digital<br/>Solutions<br/>That <span>Deliver</span></div>
+            <p class="nd-r-sub">7 specialist services. One focused team. Zero compromise.</p>
+            <div class="nd-r-divider"></div>
+            <div class="nd-r-stats">
+              <div class="nd-r-stat"><span class="nd-r-stat-n">50+</span><span class="nd-r-stat-l">Projects delivered</span></div>
+              <div class="nd-r-stat"><span class="nd-r-stat-n">98%</span><span class="nd-r-stat-l">Client satisfaction</span></div>
+              <div class="nd-r-stat"><span class="nd-r-stat-n">5yr</span><span class="nd-r-stat-l">Industry experience</span></div>
+            </div>
+            <a href="../services.html" class="nd-r-cta">View All Services →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a href="../projects.html">Projects</a></li>
+    <li><a href="../blog.html" class="active" aria-current="page">Blog</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch to light mode" title="Switch to light mode">
+      <svg class="ti-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="ti-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a href="../contact.html" class="nav-cta">Let's Talk</a>
+  </div>
+  <div class="nav-hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU OVERLAY -->
+<div id="mob-overlay" onclick="closeMobileMenu()"></div>
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <div class="mob-head">
+    <a href="../index.html" class="mob-logo-wrap" onclick="closeMobileMenu()">
+      <img src="../assets/images/mwanga-logo.jpeg" alt="Mwangaza Digital Solutions"/>
+      <div class="mob-logo-name">Mwangaza Digital<span class="mob-logo-sub">Solutions</span></div>
+    </a>
+    <button class="mob-x-btn" onclick="closeMobileMenu()" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="mob-nav">
+    <a href="../index.html" class="mob-link" onclick="closeMobileMenu()">Home<svg class="mob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="../about.html" class="mob-link" onclick="closeMobileMenu()">About<svg class="mob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+    <button class="mob-link mob-svc-toggle" onclick="toggleServicesMenu()">Services<svg class="mob-chevron mob-svc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    <div class="mob-svc-panel">
+      <a href="../services.html#web-design" class="mob-svc-item" onclick="closeMobileMenu()"><span class="mob-svc-dot"></span>Web Design &amp; Development</a>
+      <a href="../services.html#mobile-apps" class="mob-svc-item" onclick="closeMobileMenu()"><span class="mob-svc-dot"></span>Mobile App Development</a>
+      <a href="../services.html#systems" class="mob-svc-item" onclick="closeMobileMenu()"><span class="mob-svc-dot"></span>System Development</a>
+      <a href="../services.html#seo" class="mob-svc-item" onclick="closeMobileMenu()"><span class="mob-svc-dot"></span>SEO Optimization</a>
+      <a href="../services.html#redesign" class="mob-svc-item" onclick="closeMobileMenu()"><span class="mob-svc-dot"></span>Website Redesign</a>
+      <a href="../services.html#maintenance" class="mob-svc-item" onclick="closeMobileMenu()"><span class="mob-svc-dot"></span>Maintenance &amp; Support</a>
+      <a href="../services.html#graphics" class="mob-svc-item" onclick="closeMobileMenu()"><span class="mob-svc-dot"></span>Graphics Design</a>
+    </div>
+    <div class="mob-divider"></div>
+    <a href="../projects.html" class="mob-link" onclick="closeMobileMenu()">Projects<svg class="mob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="../blog.html" class="mob-link active" onclick="closeMobileMenu()">Blog<svg class="mob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="../contact.html" class="mob-link" onclick="closeMobileMenu()">Contact<svg class="mob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+  </nav>
+  <div class="mob-foot">
+    <a href="../contact.html" class="mob-cta" onclick="closeMobileMenu()">Let's Talk →</a>
+    <div class="mob-contacts">
+      <a href="tel:+254724464248" class="mob-contact-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.09 10a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 2.98 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7 8a16 16 0 0 0 9 9l1.36-1.22a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+254 724 464248</a>
+      <a href="mailto:info@mwangadigital.com" class="mob-contact-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>info@mwangadigital.com</a>
+    </div>
+  </div>
+</div>
+
+<main id="article">
+  <header class="art-hero">
+    <div class="art-hero-bg"></div>
+    <div class="art-hero-inner">
+      <div class="art-crumbs" role="navigation" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="../blog.html">Blog</a><span>/</span><span aria-current="page">Business</span></div>
+      <div class="art-meta">
+        <span class="art-cat"><span class="art-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>Business</span>
+        <time datetime="2025-01-30">Jan 30, 2025</time>
+        <span class="art-dot"></span>
+        <span>8 min read</span>
+      </div>
+      <h1 class="art-title">How We Built a Mobile App That Reached 5,000 NGO Beneficiaries</h1>
+      <p class="art-excerpt">A behind-the-scenes look at one of our proudest projects — building an offline-capable beneficiary management app for a Nairobi NGO, and the lessons we learned along the way.</p>
+      <div class="art-author">
+        <div class="art-avatar">MD</div>
+        <div><div class="art-author-name">Mwangaza Digital Team</div><div class="art-author-role">Mwangaza Digital Solutions · Nairobi</div></div>
+      </div>
+    </div>
+  </header>
+
+  <article class="art-body">
+    <p class="lead">Some projects stay with you. Building a beneficiary management app for a Nairobi-based NGO was one of them — a project where good technology meant real people getting help faster. Here's how we approached it, and what we learned.</p>
+    
+    <h2>The challenge</h2>
+    <p>The NGO's field officers were recording beneficiary information on paper forms and spreadsheets. Data took weeks to reach the head office, records were duplicated or lost, and it was difficult to see who had received support and who was still waiting.</p>
+    <p>On top of that, much of the fieldwork happened in areas with weak or no mobile network. Any solution had to work reliably offline.</p>
+    
+    <h2>Starting with the people, not the technology</h2>
+    <p>Before designing a single screen, we spent time with the team: field officers, programme managers and the people handling reports. We wanted to understand how a typical day in the field actually looked — what information they collected, which devices they used and where things went wrong.</p>
+    <p>Those conversations shaped every decision that followed.</p>
+    
+    <h2>What we built</h2>
+    <ul>
+      <li><strong>An offline-first mobile app</strong> — field officers could register beneficiaries, record visits and capture details with no connection at all.</li>
+      <li><strong>Automatic syncing</strong> — once a phone found a network, records uploaded securely in the background.</li>
+      <li><strong>Duplicate checks</strong> — the system flagged possible duplicate registrations before they became a problem.</li>
+      <li><strong>A web dashboard</strong> — managers could see progress by region and programme, and export reports for donors.</li>
+      <li><strong>Role-based access</strong> — each user saw only the information they needed, keeping sensitive data protected.</li>
+    </ul>
+    
+    <h2>Designing for real-world conditions</h2>
+    <p>We designed for affordable Android phones, kept the app lightweight, and used large, clear buttons and simple forms that could be completed quickly — even outdoors, in bright sunlight, with a beneficiary waiting.</p>
+    <p>We also tested early and often in the field. Several features changed completely after we watched officers use the first version.</p>
+    
+    <h2>The results</h2>
+    <p>With the app in place, the NGO was able to reach over 5,000 beneficiaries directly. Data that once took weeks to arrive now reached the office as soon as officers were back in coverage, and reporting to donors became far faster and more accurate.</p>
+    
+    <blockquote class="callout">"Their team understood our mission and delivered beyond expectations." — Director, Hope Community NGO</blockquote>
+    
+    <h2>Lessons we learned</h2>
+    <ol>
+      <li><strong>Go to the field.</strong> The best insights came from watching real users in real conditions, not from meeting rooms.</li>
+      <li><strong>Offline isn't an extra feature.</strong> In many parts of Kenya, it's the foundation everything else depends on.</li>
+      <li><strong>Simple beats clever.</strong> Fewer screens and fewer taps meant faster adoption and fewer mistakes.</li>
+      <li><strong>Plan for data protection from day one.</strong> Beneficiary data is sensitive — security and access control were built in, not added later.</li>
+      <li><strong>Training matters as much as code.</strong> Short, hands-on training sessions made the rollout smooth.</li>
+    </ol>
+    
+    <h2>Technology with purpose</h2>
+    <p>This project reminded us why we do what we do. The right digital tools don't just make organisations more efficient — they help them focus on the people they exist to serve. If your organisation is wrestling with paper forms, scattered spreadsheets or slow reporting, there's almost certainly a better way.</p>
+  </article>
+
+  <div class="art-wrap">
+    <div class="art-share">
+      <span class="art-share-label">Share this article</span>
+      <a class="art-share-btn sb-whatsapp" href="https://wa.me/?text=How We Built a Mobile App That Reached 5,000 NGO Beneficiaries%20https://iddrisrashid.tech/Mwanga_digital_solution/blog/ngo-mobile-app-case-study.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44M20.08 3.9A11.3 11.3 0 0 0 12.05.58C5.79.58.7 5.67.7 11.92c0 2 .52 3.95 1.52 5.67L.6 23.5l6.04-1.58a11.3 11.3 0 0 0 5.41 1.38h.01c6.26 0 11.35-5.09 11.35-11.34 0-3.03-1.18-5.88-3.33-8.02"/></svg></a>
+      <a class="art-share-btn sb-linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https://iddrisrashid.tech/Mwanga_digital_solution/blog/ngo-mobile-app-case-study.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a class="art-share-btn sb-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https://iddrisrashid.tech/Mwanga_digital_solution/blog/ngo-mobile-app-case-study.html" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></a>
+      <button class="art-share-btn art-copy" type="button" onclick="copyArticleLink(this)" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+    </div>
+
+    <div class="art-cta">
+      <div>
+        <div class="art-cta-eyebrow">Work with Mwangaza</div>
+        <h2 class="art-cta-title">Looking for a digital partner you can trust?</h2>
+        <p class="art-cta-sub">Tell us about your project and we'll show you exactly how we can help — no jargon, no obligation.</p>
+      </div>
+      <a href="../contact.html" class="art-cta-btn">Let's Talk →</a>
+    </div>
+
+    <div class="art-pager" role="navigation" aria-label="More articles">
+      <a href="google-business-profile-local-leads.html" class="art-pg prev"><span class="art-pg-dir">← Previous article</span><span class="art-pg-title">Google My Business: The Free Tool That Could Double Your Local Leads</span></a>
+      <a href="ui-ux-design-trends-2025.html" class="art-pg next"><span class="art-pg-dir">Next article →</span><span class="art-pg-title">UI/UX Design Trends That Will Define Kenyan Websites in 2025</span></a>
+    </div>
+
+    <div class="art-related" role="region" aria-labelledby="rel-h">
+      <div class="art-related-head"><h2 id="rel-h">Keep reading</h2><a href="../blog.html" class="art-all">All articles →</a></div>
+      <div class="rel-grid">
+      <a href="how-to-choose-a-digital-agency-in-kenya.html" class="rel-card">
+        <div class="rel-top"><span class="rel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span><span class="rel-cat">Business</span></div>
+        <h3 class="rel-title">How to Choose the Right Digital Agency in Kenya: A Practical Guide</h3>
+        <div class="rel-meta">Mar 25, 2025 · 7 min read</div>
+      </a>
+      <a href="why-kenyan-businesses-need-a-professional-website.html" class="rel-card">
+        <div class="rel-top"><span class="rel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 7h20M7 11.5l2.5 2.5-2.5 2.5M13 16h4"/></svg></span><span class="rel-cat">Web Design</span></div>
+        <h3 class="rel-title">Why Every Kenyan Business Needs a Professional Website in 2025</h3>
+        <div class="rel-meta">May 2, 2025 · 8 min read</div>
+      </a>
+      <a href="seo-mistakes-kenyan-businesses-make.html" class="rel-card">
+        <div class="rel-top"><span class="rel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><span class="rel-cat">SEO</span></div>
+        <h3 class="rel-title">10 SEO Mistakes Kenyan Businesses Make (And How to Fix Them)</h3>
+        <div class="rel-meta">Apr 18, 2025 · 6 min read</div>
+      </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="../assets/images/mwanga-logo.jpeg" alt="Mwangaza Digital Solutions"/>
+        <div class="footer-logo-text">Mwangaza Digital<span>Solutions</span></div>
+      </div>
+      <p class="footer-desc">Empowering businesses with smart, scalable, and user-focused digital solutions that drive real growth.</p>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/share/18ihEX6w1J/" class="social-btn sb-facebook" title="Facebook" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+        <a href="https://www.tiktok.com/@mwanga_digital_solutions?_r=1&amp;_t=ZS-96thG0ZDTwv" class="social-btn sb-tiktok" title="TikTok" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.77 0 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 12.68 0V9.04a8.18 8.18 0 0 0 4.78 1.52V7.13a4.85 4.85 0 0 1-1.02-.44z"/></svg></a>
+        <a href="https://www.instagram.com/mwanga_digital_solutions?igsh=MWEyOG5sMXEzZGZpeg==" class="social-btn sb-instagram" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.linkedin.com/company/microteltechnology/" class="social-btn sb-linkedin" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
+        <a href="https://wa.me/254789580951" class="social-btn sb-whatsapp" title="WhatsApp" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../services.html">Services</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../blog.html">Blog</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="../services.html#web-design">Web Development</a></li>
+        <li><a href="../services.html#mobile-apps">Mobile Apps</a></li>
+        <li><a href="../services.html#systems">System Design</a></li>
+        <li><a href="../services.html#seo">SEO Optimization</a></li>
+        <li><a href="../services.html#graphics">Graphics Design</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:info@mwangadigital.com">info@mwangadigital.com</a></li>
+        <li><a href="tel:+254724464248">+254 724 464 248</a></li>
+        <li><a href="https://wa.me/254789580951">WhatsApp: +254 789 580 951</a></li>
+        <li><a href="#">Nairobi, Kenya</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 <span>Mwangaza Digital Solutions</span>. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var bar = document.getElementById('art-progress-bar'), art = document.querySelector('.art-body');
+  function upd(){
+    var r = art.getBoundingClientRect(), total = r.height - window.innerHeight * 0.6;
+    var p = Math.min(1, Math.max(0, -r.top / (total > 0 ? total : 1)));
+    bar.style.transform = 'scaleX(' + p + ')';
+  }
+  window.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); upd();
+})();
+function copyArticleLink(btn){
+  var done = function(){ btn.classList.add('copied'); btn.setAttribute('aria-label','Link copied'); setTimeout(function(){ btn.classList.remove('copied'); btn.setAttribute('aria-label','Copy link'); }, 2000); };
+  if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, done); else done();
+}
+</script>
+</body>
+</html>
