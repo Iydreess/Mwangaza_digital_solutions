@@ -49,6 +49,9 @@ function toggleTheme(){
 }
 syncThemeToggle();
 
+/* keep the footer copyright year current */
+document.querySelectorAll(".js-year").forEach(function(el){ var y = new Date().getFullYear(); if (y > 2026) { el.textContent = y; el.setAttribute("datetime", y); } });
+
 /* ===== NAVBAR SCROLL ===== */
 const navbar = document.getElementById('navbar');
 if(navbar){

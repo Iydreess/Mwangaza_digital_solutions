@@ -31,6 +31,14 @@
 .art-author-name{font-weight:600;font-size:0.92rem}
 .art-author-role{font-size:0.78rem;color:var(--grey)}
 
+/* hero image */
+.art-figure-wrap{padding:8px 5% 28px}
+.art-figure{position:relative;max-width:1040px;margin:0 auto;aspect-ratio:16/9;border-radius:28px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0b0b0b;border:1px solid rgb(var(--fg-rgb) / 0.1);box-shadow:0 30px 80px rgba(0,0,0,0.45)}
+.art-figure::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08)}
+.art-figure-bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(40px) saturate(1.25) brightness(0.55);transform:scale(1.1)}
+.art-figure img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.45))}
+html[data-theme="light"] .art-figure{box-shadow:0 24px 60px rgba(20,20,20,0.12)}
+
 /* body */
 .art-body{max-width:740px;margin:0 auto;padding:24px 5% 20px;box-sizing:content-box;font-size:1.06rem;line-height:1.85;color:rgb(var(--fg-rgb) / 0.8)}
 .art-body > *{margin:0 0 1.35em}
@@ -98,6 +106,8 @@ html[data-theme="light"] .rel-card:hover{box-shadow:0 16px 40px rgba(20,20,20,0.
   .rel-grid .rel-card:nth-child(3){display:none}
 }
 @media (max-width:640px){
+  .art-figure-wrap{padding:4px 5% 20px}
+  .art-figure{border-radius:18px}
   .art-hero{padding:120px 5% 40px}
   .art-body{font-size:1rem}
   .art-body .lead{font-size:1.1rem}
