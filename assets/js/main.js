@@ -175,3 +175,38 @@ function handleFormSubmit(btn){
     }, 3000);
   }, 1600);
 }
+
+/* ===== STACKING CARDS =====
+   Lists marked data-stack="<item class>" (homepage Why Us, About process).
+   Each item is position:sticky; items covered by later ones shrink and dim
+   (--d = how many items currently sit on top of it). */
+(function(){
+  var stacks = Array.prototype.slice.call(document.querySelectorAll('[data-stack]')).map(function(list){
+    var items = Array.prototype.slice.call(list.querySelectorAll(':scope > .' + list.getAttribute('data-stack')));
+    items.forEach(function(el, i){ el.style.setProperty('--i', i); el.style.setProperty('--n', items.length); });
+    return items;
+  }).filter(function(items){ return items.length; });
+  if (!stacks.length) return;
+  var ticking = false;
+  function update(){
+    ticking = false;
+    stacks.forEach(function(items){
+      var stuck = items.map(function(el){
+        var cs = getComputedStyle(el);
+        return cs.position === 'sticky' && el.getBoundingClientRect().top <= parseFloat(cs.top) + 1;
+      });
+      var top = -1;
+      items.forEach(function(el, i){
+        var d = 0;
+        for (var j = i + 1; j < items.length; j++) if (stuck[j]) d++;
+        el.style.setProperty('--d', d);
+        if (stuck[i] && d === 0) top = i;
+      });
+      items.forEach(function(el, i){ el.classList.toggle('is-top', i === top); });
+    });
+  }
+  function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  update();
+})();

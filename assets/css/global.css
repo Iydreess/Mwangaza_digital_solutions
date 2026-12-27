@@ -49,6 +49,7 @@ body{
   color:var(--white);
   font-family:var(--font-body);
   overflow-x:hidden;
+  overflow-x:clip; /* clip (not hidden) so position:sticky keeps working */
   cursor:none;
 }
 

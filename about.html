@@ -329,10 +329,6 @@
 }
 .value-card:hover{transform:translateY(-6px);border-color:rgba(255,208,0,0.25);box-shadow:0 24px 60px rgba(0,0,0,0.5)}
 .value-card:hover::before{opacity:1}
-.value-sym{
-  font-family:var(--font-display);font-size:1.5rem;
-  font-weight:800;color:var(--gold-text);margin-bottom:14px;
-}
 .value-icon{--orb:52px;margin:4px 0 26px 4px}
 .value-card h4{font-family:var(--font-display);font-size:1.05rem;font-weight:700;margin-bottom:10px}
 .value-card p{color:var(--grey);font-size:0.86rem;line-height:1.7;font-weight:300}
@@ -390,6 +386,21 @@
   font-weight:700;margin-bottom:12px;
 }
 .p-card p{color:var(--grey);font-size:0.88rem;line-height:1.8;font-weight:300}
+/* stacking stages: each stage slides up and sticks over the previous one */
+.process-list{gap:0}
+.process-list::before{display:none}
+.p-step{--i:0;--d:0;--n:4;--step:16px;position:sticky;top:calc(100px + var(--i) * var(--step));margin-top:calc(24px - (var(--n) - var(--i)) * var(--step));margin-bottom:calc((var(--n) - 1 - var(--i)) * var(--step));transform-origin:50% 0;scale:calc(1 - var(--d) * 0.03);transition:scale .5s cubic-bezier(.2,.7,.2,1),opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.p-step:first-child{margin-top:0} /* staggered margins: every stage lets go at the same moment */
+.p-card{position:relative;box-shadow:0 -14px 30px rgba(0,0,0,0.32),0 16px 36px rgba(0,0,0,0.22)}
+.p-card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:rgb(var(--bg-rgb) / 1);opacity:calc(var(--d) * 0.14);transition:opacity .5s}
+.p-step.fade-up{transform:translateY(70px) scale(0.97)}
+.p-step.fade-up.visible{transform:none}
+.p-step.is-top .p-card{border-color:rgba(255,208,0,0.32)}
+.p-step.is-top .p-num{border-color:var(--gold);box-shadow:0 0 0 6px rgba(255,208,0,0.08),0 0 28px rgba(255,208,0,0.3)}
+.p-step.is-top .p-num span{color:var(--gold-text)}
+html[data-theme="light"] .p-card{box-shadow:0 -10px 26px rgba(20,20,20,0.07),0 14px 30px rgba(20,20,20,0.07)}
+@media (prefers-reduced-motion:reduce){.p-step{position:relative;top:auto;scale:none;transition:none}.p-card::after{display:none}.p-step.fade-up{transform:none}}
+
 
 /* ========================================
    SQUAD / TEAM
@@ -695,6 +706,8 @@
 }
 @media(max-width:480px){
   .process-list{gap:12px}
+  .p-step{position:relative;top:auto;margin:0;scale:none}
+  .p-card::after{display:none}
   .process-list::before{display:none}
   .p-step{grid-template-columns:1fr}
   .p-num{width:48px;height:48px;margin-bottom:8px}
@@ -968,31 +981,26 @@
     </div>
     <div class="values-grid">
       <div class="value-card fade-up">
-        <div class="value-sym">✦</div>
         <div class="value-icon icon-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="duo" d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V17h5v-1.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V17h5v-1.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 20h5M10.5 22h3"/><path d="M12 7.5v3.5l1.5 1.5"/></svg></div>
         <h4>Innovation</h4>
         <p>We embrace creativity and emerging technologies to deliver modern and future-ready solutions that keep your business ahead of the curve.</p>
       </div>
       <div class="value-card fade-up">
-        <div class="value-sym">✦</div>
         <div class="value-icon icon-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="duo" d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></div>
         <h4>Excellence</h4>
         <p>We are committed to high-quality service delivery, professionalism, and meticulous attention to detail in every project we undertake.</p>
       </div>
       <div class="value-card fade-up">
-        <div class="value-sym">✦</div>
         <div class="value-icon icon-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="duo" d="M12 3l7 3v5.2c0 4.3-2.9 8.2-7 9.8-4.1-1.6-7-5.5-7-9.8V6z"/><path d="M12 3l7 3v5.2c0 4.3-2.9 8.2-7 9.8-4.1-1.6-7-5.5-7-9.8V6z"/><path d="m9 12 2 2 4-4.2"/></svg></div>
         <h4>Integrity</h4>
         <p>We build trust through transparency, accountability, and honest partnerships. We do what we say, and we say what we mean.</p>
       </div>
       <div class="value-card fade-up">
-        <div class="value-sym">✦</div>
         <div class="value-icon icon-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="duo" d="M12 13.2s-3.2-1.9-3.2-4.2a1.8 1.8 0 0 1 3.2-1.1A1.8 1.8 0 0 1 15.2 9c0 2.3-3.2 4.2-3.2 4.2z"/><path d="M12 13.2s-3.2-1.9-3.2-4.2a1.8 1.8 0 0 1 3.2-1.1A1.8 1.8 0 0 1 15.2 9c0 2.3-3.2 4.2-3.2 4.2z"/><path d="M5 20.5a7 7 0 0 1 14 0"/><circle cx="12" cy="10" r="6.5"/></svg></div>
         <h4>Client-Centered</h4>
         <p>We prioritize understanding our clients' needs and delivering solutions that create measurable, real-world business impact.</p>
       </div>
       <div class="value-card fade-up">
-        <div class="value-sym">✦</div>
         <div class="value-icon icon-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="duo" d="M3 19.5 9 13l4 3.5 8-9v12z"/><path d="M3 19.5 9 13l4 3.5 8-9"/><path d="M16 7.5h5v5"/><path d="M3 21h18"/></svg></div>
         <h4>Growth & Impact</h4>
         <p>We believe technology should create opportunities, solve problems, and accelerate business growth — not just look good on screen.</p>
@@ -1011,7 +1019,7 @@
       <h2 class="section-h2">Our <span style="color:var(--gold-text)">4 Stage</span> Process</h2>
       <p class="section-sub">A proven approach that ensures every project is delivered on time, on budget, and beyond expectations.</p>
     </div>
-    <div class="process-list">
+    <div class="process-list" data-stack="p-step">
 
       <div class="p-step fade-up">
         <div class="p-num"><span>01</span></div>

@@ -102,9 +102,18 @@
 .why-photo-card{border-radius:24px;overflow:hidden;position:relative;flex:1;box-shadow:0 32px 80px rgba(0,0,0,0.55);border:1px solid rgba(255,208,0,0.14)}
 .why-photo-card img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .why-photo-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,208,0,0.06),transparent 60%);pointer-events:none}
-.why-grid{display:flex;flex-direction:column;gap:20px;margin-top:32px}
-.why-item{display:flex;gap:16px;align-items:flex-start;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:16px;transition:border-color 0.3s,transform 0.3s}
-.why-item:hover{border-color:rgba(255,208,0,0.2);transform:translateX(6px)}
+.why-grid{display:flex;flex-direction:column;margin-top:32px;padding-bottom:6px}
+/* stacking cards: each point slides up and sticks over the previous one */
+.why-item{--i:0;--d:0;--n:5;--step:14px;position:sticky;top:calc(96px + var(--i) * var(--step));margin-top:calc(18px - (var(--n) - var(--i)) * var(--step));margin-bottom:calc((var(--n) - 1 - var(--i)) * var(--step));display:flex;gap:16px;align-items:flex-start;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:16px;transform-origin:50% 0;scale:calc(1 - var(--d) * 0.035);box-shadow:0 -14px 30px rgba(0,0,0,0.32),0 16px 36px rgba(0,0,0,0.22);transition:scale .5s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s,opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.why-item:first-child{margin-top:0} /* staggered margins: every card lets go at the same moment, so the stack leaves together */
+.why-item::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:rgb(var(--bg-rgb) / 1);opacity:calc(var(--d) * 0.13);transition:opacity .5s}
+.why-item.fade-up{transform:translateY(70px) scale(0.97)}
+.why-item.fade-up.visible{transform:none}
+.why-item.is-top{border-color:rgba(255,208,0,0.32);box-shadow:0 -14px 30px rgba(0,0,0,0.32),0 18px 44px rgba(0,0,0,0.3),0 0 0 1px rgba(255,208,0,0.06)}
+.why-item:hover{border-color:rgba(255,208,0,0.32)}
+html[data-theme="light"] .why-item{box-shadow:0 -10px 26px rgba(20,20,20,0.07),0 14px 30px rgba(20,20,20,0.07)}
+@media (prefers-reduced-motion:reduce){.why-item{position:relative;top:auto;scale:none;transition:none}.why-item::after{display:none}.why-item.fade-up{transform:none}}
+
 .why-icon{--orb:48px;margin:2px 4px 0}
 .why-text h4{font-family:var(--font-display);font-weight:700;font-size:0.95rem;margin-bottom:6px}
 .why-text p{color:var(--grey);font-size:0.84rem;line-height:1.65;font-weight:300}
@@ -201,6 +210,7 @@ html[data-theme="light"] .t-stars,html[data-theme="light"] .t-hero-stars svg{col
   .stat-num{font-size:clamp(2rem,8vw,2.8rem)}
   .industry-card{padding:22px 14px}
   .why-item{padding:16px}
+  .why-item{--step:10px;top:calc(78px + var(--i) * var(--step))}
   .approach-step{padding:24px}
 }
 </style>
@@ -452,7 +462,7 @@ html[data-theme="light"] .t-stars,html[data-theme="light"] .t-hero-stars svg{col
         <div class="section-label">Why Mwangaza</div>
         <h2 class="section-h2 fade-up">Why Choose <span style="color:var(--gold-text)">Us?</span></h2>
         <p class="section-sub fade-up">We bring together strategy, creativity, and technology to deliver digital solutions that make a real difference for your business.</p>
-        <div class="why-grid">
+        <div class="why-grid" data-stack="why-item">
           <div class="why-item fade-up">
             <div class="why-icon icon-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="duo" d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V17h5v-1.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V17h5v-1.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 20h5M10.5 22h3"/><path d="M12 7.5v3.5l1.5 1.5"/></svg></div>
             <div class="why-text">
